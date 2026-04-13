@@ -8,13 +8,13 @@
     <artifactId>selenium-java-starter</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>selenium-java-starter</name>
-    <description>Beginner Selenium 4 + JUnit 5 starter</description>
+    <description>Beginner Selenium 4 + TestNG starter</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
         <selenium.version>4.28.1</selenium.version>
-        <junit.version>5.11.4</junit.version>
+        <testng.version>7.10.2</testng.version>
         <webdrivermanager.version>5.9.2</webdrivermanager.version>
     </properties>
 
@@ -31,9 +31,9 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -45,6 +45,9 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
+                    <includes>
+                        <include>**/*Test.java</include>
+                    </includes>
                     <systemPropertyVariables>
                         <selenium.headless>${selenium.headless}</selenium.headless>
                     </systemPropertyVariables>
